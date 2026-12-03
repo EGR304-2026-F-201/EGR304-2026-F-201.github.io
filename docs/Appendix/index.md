@@ -1,5 +1,7 @@
 ---
-title: Appendix - Main Page
+title: Appendix
 ---
 
-The Appendix is where supporting information goes that is not in the main body.
+Supporting information that isn't in the main body of our report.
+
+* [Team Organization details](App-Team-Org.md): our team goals, communication, meeting schedule, roles, and signatures

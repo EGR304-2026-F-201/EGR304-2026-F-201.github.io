@@ -1,13 +1,10 @@
 ---
 title: Home
-tags:
-- tag1
-- tag2
 ---
 <center>
 <font size="8">Fill-A-Bot: Programmable Liquid Dispenser <br>
 <font size="5">Team 201<br>
-**Submission: 09/04/2026**<br>
+**Final Report: 12/03/2026**<br>
 Fall 2026<br>
 <font size="4">Arizona State University<br>
 **EGR 304**<br>
@@ -40,7 +37,13 @@ Use the navigation menu to explore our work:
 
 ## About Fill-A-Bot
 
-Fill-A-Bot is a device that dispenses liquid into a user's container of choice based on inputs put in by the user. This device is for the effeciency-minded cook by providing consistent pouring of measured liquids with minimal cleanup. This system makes use of 4 microcontroller-enabled subsystem boards that ensure smooth and consistent operation. The process that has gotten us to where we are currently is extensive and has consisted of numerous brainstorm sessions, discussions regarding exact functionality, and reviews of each other's designs. This project has required us to take accountability for our own subtasks and has given us opportunities to learn in an engineering team setting. While Fill-A-Bot may not be a real product, what we've learned while developing it certainly is real.
+Fill-A-Bot is a device that dispenses liquid into a user's container of choice based on inputs put in by the user. This device is for the efficiency-minded cook by providing consistent pouring of measured liquids with minimal cleanup. This system makes use of 4 microcontroller-enabled subsystem boards that ensure smooth and consistent operation. The process that has gotten us to where we are currently is extensive and has consisted of numerous brainstorm sessions, discussions regarding exact functionality, and reviews of each other's designs. This project has required us to take accountability for our own subtasks and has given us opportunities to learn in an engineering team setting. While Fill-A-Bot may not be a real product, what we've learned while developing it certainly is real.
+
+## Final Prototype
+
+![Fill-A-Bot final prototype with all four boards](image/final-system.jpg){ width="100%" }
+
+All four boards connected on the lab bench for the final test. The main control board is in the center, Troy's liquid amount board and load cell are on the left, Clay's pump control board and the pump are at the top right, and Cole's flow sensing board is at the bottom. Each board has its own power adapter, and the ribbon cables carry the signals between them.
 
 ## Requirements and Test Results
 
