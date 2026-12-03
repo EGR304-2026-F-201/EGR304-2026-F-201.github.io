@@ -131,15 +131,23 @@ The following requirements describe the expected performance and features of Fil
 
 
 
-## Open Questions
+## Open Questions (Final Answers)
 
-* What range of liquid volumes should Fill-A-Bot be able to dispense?
-* What container sizes should fit underneath the dispenser?
-* What should the power source be?
-* What type of display or feedback system will be used?
-* What method should be used to measure the amount of liquid dispensed?
-* What mechanism should be used to control liquid flow?
-* What level of dispensing accuracy can the prototype consistently achieve?
-* Should Fill-A-Bot detect whether a container is positioned underneath the dispenser before dispensing?
-* How should the system detect an empty reservoir or insufficient liquid?
-* Which components should be removable to make cleaning and maintenance easier?
+We wrote these questions at the start of the project. These are the answers we ended up with in the final prototype.
+
+* **What range of liquid volumes should Fill-A-Bot be able to dispense?** Two presets: 250 mL (UP) and 500 mL (DOWN). We picked them to fit Troy's 1 kg load cell. Water is about 1 g per mL, so 500 mL plus the cup stays under 1 kg as long as the cup weighs less than about 500 g. At the pump's rated 1.5 L/min, 500 mL takes about 20 seconds, which is well under the main board's 60 second limit for one fill.
+* **What container sizes should fit underneath the dispenser?** Any cup or bottle that holds the preset amount, sits on the scale, and covers the cup sensor. For the 500 mL preset, the cup has to weigh less than about 500 g.
+* **What should the power source be?** Each board has its own 9-12V wall adapter and 5V regulator, and the pump runs on its own 12V supply. No power goes over the ribbon cables.
+* **What type of display or feedback system will be used?** The final prototype doesn't have a display. The main board prints every step to a laptop over the Curiosity Nano's USB, and the Nano LED on Clay's board stays on while the pump runs. A display is part of our [Version 2.0](08-Version-2.md).
+* **What method should be used to measure the amount of liquid dispensed?** Troy's 1 kg load cell with a NAU7802 24-bit ADC weighs the cup while it fills. Cole's flow sensing board checks that water is actually moving.
+* **What mechanism should be used to control liquid flow?** Clay's board turns a 12V water pump on and off when the main board tells it to.
+* **What level of dispensing accuracy can the prototype consistently achieve?** We didn't measure accuracy in our final test, so requirement 1.3 (+-1%) isn't verified. The pump stops when the weight reaches the target, so the accuracy depends on the load cell and on the water still in the tube after the pump stops.
+* **Should Fill-A-Bot detect whether a container is positioned underneath the dispenser before dispensing?** Yes. The main board has a light sensor under the cup spot. The pump won't start without a cup, and it stops if the cup is lifted.
+* **How should the system detect an empty reservoir or insufficient liquid?** If Cole's board doesn't see water moving within 3 seconds of the pump starting, the main board stops the pump and shows a fault. An empty reservoir shows up this way.
+* **Which components should be removable to make cleaning and maintenance easier?** The ribbon cables unplug and the Curiosity Nanos sit in sockets, so boards can be swapped without soldering. The case and removable reservoir from our design ideation are part of Version 2.0.
+
+### Changes in the Final Design
+
+* **1.4 Units and 2.2 Unit Calculations:** dropped. The presets are in mL only, since the preset signal between boards is only 2 wires.
+* **2.1 and 4.2 Display:** dropped from the prototype. The status shows on a laptop instead (see above).
+* **1.3 Accuracy:** not measured yet.
