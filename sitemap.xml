@@ -36,6 +36,16 @@
          <changefreq>daily</changefreq>
     </url>
     <url>
+         <loc>https://EGR304-2026-F-201.github.io/08-Version-2/</loc>
+         <lastmod>2026-12-03</lastmod>
+         <changefreq>daily</changefreq>
+    </url>
+    <url>
+         <loc>https://EGR304-2026-F-201.github.io/09-Reflection/</loc>
+         <lastmod>2026-12-03</lastmod>
+         <changefreq>daily</changefreq>
+    </url>
+    <url>
          <loc>https://EGR304-2026-F-201.github.io/Appendix/</loc>
          <lastmod>2026-12-03</lastmod>
          <changefreq>daily</changefreq>
