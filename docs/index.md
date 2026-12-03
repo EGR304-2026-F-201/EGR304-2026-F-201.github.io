@@ -28,6 +28,8 @@ Use the navigation menu to explore our work:
 * [**Design Ideation**](https://egr304-2026-f-201.github.io/05-design-ideation/) — Our concept generation, evaluation, and prototyping process.
 * [**Team Block Diagram**](https://egr304-2026-f-201.github.io/06-team-block-diagram/) — A high-level diagram of how our system should work.
 * [**Software Proposal**](https://egr304-2026-f-201.github.io/07-Software%20Proposal/) — The approach that we are taking to making Fill-A-Bot's software function.
+* [**Version 2.0**](08-Version-2.md) - What we would change if we built Fill-A-Bot again.
+* [**Reflection**](09-Reflection.md) - Our top 10 lessons learned and recommendations for future students.
 
 | **Team Member** | **Individual Datasheet** |
 | --- | --- |
@@ -53,4 +55,4 @@ This table follows our main requirements from the [Product Requirements](04-Prod
 | 2.4 Repeat fills | Main board goes back to idle after each fill | Ran a second fill without restarting | Pass |
 | 6.1 Stop at any time | STOP button on the main board | Pressed STOP in the middle of a fill | Pass |
 | 2.6 No unintended dispensing | Cole's no-flow fault and the main board's cup sensor | Pinched the tube, and lifted the cup mid-fill | Pass |
-| 3.3, 3.4 Show status while filling and when done | Main board prints the status to a laptop | Watched the messages during a fill | Partial: needs a laptop, no display yet (see Version 2.0) |
+| 3.3, 3.4 Show status while filling and when done | Main board prints the status to a laptop | Watched the messages during a fill | Partial: needs a laptop, no display yet (see [Version 2.0](08-Version-2.md)) |
