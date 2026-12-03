@@ -38,4 +38,19 @@ Use the navigation menu to explore our work:
 
 ## About Fill-A-Bot
 
-Fill-A-Bot is a device that dispenses liquid into a user's container of choice based on inputs put in by the user. This device is for the effeciency-minded cook by providing consistent pouring of measured liquids with minimal cleanup. This system makes use of 4 microcontroller-enabled subsystem boards that ensure smooth and consistent operation. The process that has gotten us to where we are currently is extensive and has consisted of numerous brainstorm sessions, discussions regarding exact functionality, and reviews of each other's designs. This project has required us to take accountability for our own subtasks and has given us opportunities to learn in an engineering team setting. While Fill-A-Bot may not be a real product, what we've learned while developing it certainly is real. 
+Fill-A-Bot is a device that dispenses liquid into a user's container of choice based on inputs put in by the user. This device is for the effeciency-minded cook by providing consistent pouring of measured liquids with minimal cleanup. This system makes use of 4 microcontroller-enabled subsystem boards that ensure smooth and consistent operation. The process that has gotten us to where we are currently is extensive and has consisted of numerous brainstorm sessions, discussions regarding exact functionality, and reviews of each other's designs. This project has required us to take accountability for our own subtasks and has given us opportunities to learn in an engineering team setting. While Fill-A-Bot may not be a real product, what we've learned while developing it certainly is real.
+
+## Requirements and Test Results
+
+This table follows our main requirements from the [Product Requirements](04-Product-Requirements.md) page to the board that handles each one, and how we tested it with all four boards connected.
+
+| Requirement | Board that handles it | How we tested it | Result |
+|---|---|---|---|
+| 2.1, 3.1 Pick the amount | Main board: UP = preset 1, DOWN = preset 2, sent to Troy's board | Pressed UP and DOWN and checked that Troy's board got the preset | Pass |
+| 1.2 Start and stop flow automatically | Main board tells Clay's board to run or stop the pump | Pressed START and the pump ran | Pass |
+| 2.2 Monitor the amount | Troy's scale and Cole's flow sensor send their status to the main board | Watched the status change on the laptop during a fill | Pass |
+| 2.3, 6.4 Stop at the target | Troy's board sends "target reached" and the main board stops the pump | Full fill with all four boards | Pass |
+| 2.4 Repeat fills | Main board goes back to idle after each fill | Ran a second fill without restarting | Pass |
+| 6.1 Stop at any time | STOP button on the main board | Pressed STOP in the middle of a fill | Pass |
+| 2.6 No unintended dispensing | Cole's no-flow fault and the main board's cup sensor | Pinched the tube, and lifted the cup mid-fill | Pass |
+| 3.3, 3.4 Show status while filling and when done | Main board prints the status to a laptop | Watched the messages during a fill | Partial: needs a laptop, no display yet (see Version 2.0) |
