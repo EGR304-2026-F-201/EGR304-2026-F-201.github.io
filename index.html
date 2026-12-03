@@ -450,6 +450,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#requirements-and-test-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      Requirements and Test Results
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -676,6 +685,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#requirements-and-test-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      Requirements and Test Results
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -748,7 +766,69 @@ Professor Kevin Nichols<br><p></p>
 </tbody>
 </table>
 <h2 id="about-fill-a-bot">About Fill-A-Bot</h2>
-<p>Fill-A-Bot is a device that dispenses liquid into a user's container of choice based on inputs put in by the user. This device is for the effeciency-minded cook by providing consistent pouring of measured liquids with minimal cleanup. This system makes use of 4 microcontroller-enabled subsystem boards that ensure smooth and consistent operation. The process that has gotten us to where we are currently is extensive and has consisted of numerous brainstorm sessions, discussions regarding exact functionality, and reviews of each other's designs. This project has required us to take accountability for our own subtasks and has given us opportunities to learn in an engineering team setting. While Fill-A-Bot may not be a real product, what we've learned while developing it certainly is real. </p></font></font></font>
+<p>Fill-A-Bot is a device that dispenses liquid into a user's container of choice based on inputs put in by the user. This device is for the effeciency-minded cook by providing consistent pouring of measured liquids with minimal cleanup. This system makes use of 4 microcontroller-enabled subsystem boards that ensure smooth and consistent operation. The process that has gotten us to where we are currently is extensive and has consisted of numerous brainstorm sessions, discussions regarding exact functionality, and reviews of each other's designs. This project has required us to take accountability for our own subtasks and has given us opportunities to learn in an engineering team setting. While Fill-A-Bot may not be a real product, what we've learned while developing it certainly is real.</p>
+<h2 id="requirements-and-test-results">Requirements and Test Results</h2>
+<p>This table follows our main requirements from the <a href="04-Product-Requirements/">Product Requirements</a> page to the board that handles each one, and how we tested it with all four boards connected.</p>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Board that handles it</th>
+<th>How we tested it</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.1, 3.1 Pick the amount</td>
+<td>Main board: UP = preset 1, DOWN = preset 2, sent to Troy's board</td>
+<td>Pressed UP and DOWN and checked that Troy's board got the preset</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>1.2 Start and stop flow automatically</td>
+<td>Main board tells Clay's board to run or stop the pump</td>
+<td>Pressed START and the pump ran</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>2.2 Monitor the amount</td>
+<td>Troy's scale and Cole's flow sensor send their status to the main board</td>
+<td>Watched the status change on the laptop during a fill</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>2.3, 6.4 Stop at the target</td>
+<td>Troy's board sends "target reached" and the main board stops the pump</td>
+<td>Full fill with all four boards</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>2.4 Repeat fills</td>
+<td>Main board goes back to idle after each fill</td>
+<td>Ran a second fill without restarting</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>6.1 Stop at any time</td>
+<td>STOP button on the main board</td>
+<td>Pressed STOP in the middle of a fill</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>2.6 No unintended dispensing</td>
+<td>Cole's no-flow fault and the main board's cup sensor</td>
+<td>Pinched the tube, and lifted the cup mid-fill</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>3.3, 3.4 Show status while filling and when done</td>
+<td>Main board prints the status to a laptop</td>
+<td>Watched the messages during a fill</td>
+<td>Partial: needs a laptop, no display yet (see Version 2.0)</td>
+</tr>
+</tbody>
+</table></font></font></font>
 
 
 
