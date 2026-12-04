@@ -1,6 +1,6 @@
-site_name: Fill-A-Bot | Pump Control Datasheet
-site_url: https://ccbelshe.github.io/ccbelshe_EGR304_F26.github.io/
-repo_url: https://github.com/ccbelshe/ccbelshe_EGR304_F26.github.io
+site_name: EGR304 Team Report
+site_url: https://egr304-2026-f-201.github.io/
+repo_url: https://github.com/EGR304-2026-F-201/EGR304-2026-F-201.github.io
 edit_uri: edit/main/docs/
 theme:
   name: material
