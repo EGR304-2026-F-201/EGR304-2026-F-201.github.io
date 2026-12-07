@@ -2,34 +2,89 @@
 title: Reflection
 ---
 
+# Final Project Reflection
+
 ## Lessons Learned
 
-These are the 10 most important things our team learned from building Fill-A-Bot.
+The following ten lessons summarize our team's experience developing, assembling, programming, and integrating the Fill-A-Bot system.
 
-1. **Agree on the interface early and write it down in one place.** Our ribbon pinout and signal codes table was the most important document in the whole project. Every time a board didn't work with another board, the fix started with checking it against that table.
+1. **Establish communication requirements early.** Maintaining a shared ribbon connector pinout and command table helped each subsystem communicate correctly.
 
-2. **Beep test every cable before powering up.** Clay's pump wouldn't run with the main board, and we spent a long time looking at code. A beep test showed in a few minutes that his pins 1 and 2 were swapped compared to the main board.
+2. **Verify cable continuity before applying power.** During pump integration, troubleshooting revealed that two communication pins were swapped. Checking continuity helped identify the problem.
 
-3. **Simple communication was the right choice for us.** We started with I2C and then UART, and switched to plain 2-wire signals on Oct 22. Every signal could be checked with a meter or an LED, which made testing each board on its own much easier.
+3. **Keep communication simple.** Moving from serial communication protocols to direct digital signals simplified programming, testing, and integration.
 
-4. **Test in stages.** We tested each board alone first, then two boards at a time, then all four. When Troy's board wasn't ready yet, we faked its signal with a jumper wire so the rest of us could keep testing.
+4. **Perform testing in stages.** Testing individual boards before connecting multiple subsystems made it easier to isolate hardware and software problems. Temporary jumper signals allowed testing to continue when another subsystem was unavailable.
 
-5. **Every board needs its own power.** The ribbon doesn't carry power, so a board that isn't plugged into its adapter just shows "low target voltage" when you try to program it. Checking power first saved a lot of time later on.
+5. **Verify independent power supplies.** Each board required its own power connection because the communication ribbon did not distribute power.
 
-6. **Small differences between boards break the whole system.** Cole's code first sent 11 for "flowing" instead of 01, which the main board reads as a sensor fault. One mismatch like that stops every fill, so each person has to check their codes against the team table.
+6. **Maintain consistent command definitions.** Incorrect digital command values caused communication errors and interrupted dispensing. Every subsystem needed to follow the same interface requirements.
 
-7. **Check part values before soldering.** On the main board, the LED resistors went in as 2.2 ohm instead of 2.2k. That burned out LEDs, and later the board reset every time the yellow LED turned on.
+7. **Verify component values before assembly.** Incorrect resistor values caused LED failures and other electrical problems during development.
 
-8. **Pick parts you can actually solder.** Some of our indicator LEDs were 0805 surface-mount parts, and without the proper equipment they never got installed. Through-hole parts would have been a better choice for a hand-soldered board.
+8. **Consider manufacturing and assembly limitations.** Component packages should be selected based on available soldering equipment and assembly experience.
 
-9. **Debug output saves a lot of time.** The main board prints every button, signal, and state change to a laptop. During integration, that showed exactly which board was sending the wrong thing.
+9. **Include debugging capabilities.** Monitoring communication signals and system states helped identify problems during integration.
 
-10. **Water takes time to move.** The first time all the boards ran together, the main board stopped the pump because no water reached the flow sensor within 3 seconds. Priming the tubing first with Clay's manual pump button fixed it, and it taught us to think about the physical system and not just the code.
+10. **Consider the physical behavior of the system.** Water requires time to travel through the tubing. Priming the pump helped resolve initial flow-detection problems during system testing.
 
 ## Recommendations for Future Students
 
-1. Practice soldering and using a multimeter (continuity, diode mode, and reading resistor color codes) before your PCB arrives, because you won't have time to learn it during the build.
-2. Get comfortable with MPLAB X and XC8 early: make a project, blink an LED, read a button, and use the debugger, and know whether your project uses MCC or not.
-3. Learn the basics of KiCad early, and make a team library for shared parts like the ribbon header so every board uses the same pinout.
-4. Plan how your boards talk to each other first, keep it as simple as you can, and put the pinout and codes in one table that everyone follows.
-5. Start testing boards together as early as possible, test in stages, and keep a simple stand-in (like a jumper wire) for any board that isn't ready yet.
+1. Practice soldering and multimeter measurements before receiving the manufactured PCB.
+
+2. Become familiar with MPLAB X, XC8, GPIO configuration, and debugging early in the semester.
+
+3. Learn KiCad and establish shared component footprints for common team connections.
+
+4. Define subsystem communication requirements early and maintain a single reference document containing the final pin assignments and command values.
+
+5. Begin subsystem testing and team integration as early as possible, allowing additional time for troubleshooting and unexpected hardware failures.
+
+## Individual Reflection — Clay Belsher
+
+### Pump Control Subsystem
+
+My responsibility for the Fill-A-Bot project was designing, manufacturing, programming, and testing the pump control subsystem.
+
+The original design used a MOSFET to switch the pump on and off. The design was later updated to use a DRV8871 H-bridge motor driver, allowing electrical polarity reversal while keeping the higher motor current separate from the microcontroller.
+
+The completed PCB used a PIC18F57Q43 Curiosity Nano, an independent 9V power supply, and an L7805 voltage regulator to provide 5V to the control electronics.
+
+### Hardware Development and Challenges
+
+One of the biggest challenges during development was troubleshooting the power supply and microcontroller.
+
+The original Curiosity Nano stopped functioning during hardware development and required replacement. This reinforced the importance of verifying supply voltages, checking continuity, and understanding external power configurations before connecting sensitive electronic components.
+
+Additional challenges included fuse-holder compatibility, soldering components, and troubleshooting the debug LED circuit.
+
+Working through these problems provided practical experience that would have been difficult to gain through simulation alone.
+
+### Team Integration
+
+Communication between the pump control board and the main controller was essential to the overall operation of Fill-A-Bot.
+
+The pump control board needed to respond to digital commands from the main controller and operate the pump at the appropriate time during the dispensing process.
+
+Testing the ribbon connector, verifying the shared ground connection, and confirming the command logic were important steps during integration.
+
+The completed pump control subsystem successfully operated during the final team demonstration.
+
+### Additional Recommendations
+
+Based on my experience developing the pump control subsystem, I would recommend the following improvements for future projects:
+
+- Verify all power supply voltages before installing the microcontroller.
+- Obtain spare critical components before beginning PCB assembly.
+- Confirm component dimensions and footprints before ordering.
+- Include accessible test points for power and communication signals.
+- Allow additional time for hardware troubleshooting.
+- Maintain updated documentation whenever hardware or firmware changes are made.
+
+### Final Outcome
+
+The Fill-A-Bot project provided valuable hands-on experience with schematic design, PCB manufacturing, soldering, embedded programming, electrical troubleshooting, and system integration.
+
+Although several challenges occurred throughout development, the completed pump control subsystem successfully performed its primary function within the integrated Fill-A-Bot system.
+
+This experience reinforced the importance of communication, teamwork, careful electrical testing, and maintaining consistent documentation throughout the engineering design process.
