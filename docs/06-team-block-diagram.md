@@ -70,7 +70,13 @@ All boards use 5V logic. Every input gets a 100k pull-down and every output star
 | Weight status (Troy to main) | Not ready | Below target | Target reached | Error |
 | Flow status (Cole to main) | No flow | Flowing | Not used (no flow) | Sensor fault |
 
-The team is still picking the four preset amounts.
+## Things We Changed
+
+1. For demonstration purposes of this system, we decided against having the preset weights programmed in on the weight sensing board. This caused the weight sensing board to become a transmit only board. 
+
+1. Originally the main board was going to include an LCD display, but due to the complexity and timeframe, it was promptly scrapped from the design. 
+
+1. 
 
 ## References
 
