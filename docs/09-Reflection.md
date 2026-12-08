@@ -40,6 +40,8 @@ The following ten lessons summarize our team's experience developing, assembling
 
 5. Begin subsystem testing and team integration as early as possible, allowing additional time for troubleshooting and unexpected hardware failures.
 
+
+
 ## Individual Reflection — Clay Belsher
 
 ### Pump Control Subsystem
