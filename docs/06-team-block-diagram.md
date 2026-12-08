@@ -76,7 +76,6 @@ All boards use 5V logic. Every input gets a 100k pull-down and every output star
 
 1. Originally the main board was going to include an LCD display, but due to the complexity and timeframe, it was promptly scrapped from the design. 
 
-1. 
 
 ## References
 
