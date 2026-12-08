@@ -197,7 +197,7 @@ A shallow circular recess in the platform helps keep the container centered duri
 
 ## Chosen Design
 
-After much considering each design extensively, we decided to go with Nikita's design. Nikita's design mimics most current cofee makers, and would make it an easier sell to consumers who want a sleek device. The design also includes an adjustable tray that can accomodate multiple sizes of containers. 
+After much considering each design extensively, we decided to go with Nikita's design. Nikita's design mimics most current coffee makers, and would make it an easier sell to consumers who want a sleek device. The design also includes an adjustable tray that can accomodate multiple sizes of containers. 
 
 ## Design Process Documentation 
 
