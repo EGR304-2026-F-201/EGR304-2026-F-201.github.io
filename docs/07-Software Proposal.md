@@ -30,7 +30,7 @@ The software was simplified to where the weight sensing board would simply send 
 
 ## Conclusions and Future Work
 
-We would like to re-implement the preset fill functionality of the system, this would be relatively easy since all that would need to be done is implement a tare function for the scale and program what raw values correspond to specific container weights.
+We would like to re-implement the preset fill functionality of the system, this would be relatively easy since all that would need to be done is implement a tare function for the scale and program what raw values correspond to specific container weights. The use of logic states proved to be quite robust, however it hampered the amount of presets that could be made. Perhaps moving to a system such as SPI and I2C would be more effective in making the device more adaptable for different jobs in the household. The user could select a precise value which would be transmitted through the bus much easier. Functions could then be used to determine how much a certain volume of liquid weighs instead of using hard-coded values. 
 
 
 
