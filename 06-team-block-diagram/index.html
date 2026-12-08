@@ -655,6 +655,57 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Things We Changed">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-liquid-amount-sensing-became-a-transmit-only-subsystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Liquid Amount Sensing Became a Transmit-Only Subsystem
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-preset-weight-processing-was-removed" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Preset Weight Processing Was Removed
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-the-lcd-display-was-removed" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. The LCD Display Was Removed
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-the-final-system-used-digital-events-instead-of-numerical-measurements" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. The Final System Used Digital Events Instead of Numerical Measurements
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-final-decision-making-was-moved-to-the-main-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Final Decision Making Was Moved to the Main Controller
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -898,6 +949,57 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Things We Changed">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-liquid-amount-sensing-became-a-transmit-only-subsystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Liquid Amount Sensing Became a Transmit-Only Subsystem
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-preset-weight-processing-was-removed" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Preset Weight Processing Was Removed
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-the-lcd-display-was-removed" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. The LCD Display Was Removed
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-the-final-system-used-digital-events-instead-of-numerical-measurements" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. The Final System Used Digital Events Instead of Numerical Measurements
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-final-decision-making-was-moved-to-the-main-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Final Decision Making Was Moved to the Main Controller
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1095,14 +1197,27 @@
 </tbody>
 </table>
 <h2 id="things-we-changed">Things We Changed</h2>
-<ol>
-<li>
-<p>For demonstration purposes of this system, we decided against having the preset weights programmed in on the weight sensing board. This caused the weight sensing board to become a transmit only board. </p>
-</li>
-<li>
-<p>Originally the main board was going to include an LCD display, but due to the complexity and timeframe, it was promptly scrapped from the design. </p>
-</li>
-</ol>
+<p>The following are the five biggest software design changes made between the software proposal and the final Fill-A-Bot demonstration.</p>
+<h3 id="1-liquid-amount-sensing-became-a-transmit-only-subsystem">1. Liquid Amount Sensing Became a Transmit-Only Subsystem</h3>
+<p>The original design required the Liquid Amount Sensing board to receive a selected weight target from the main controller and determine when that target was reached.</p>
+<p>Due to time constraints and the additional calibration required for accurate weight measurements, the final Liquid Amount Sensing firmware was simplified. The board records an initial ADC value as a zero reference, averages 16 ADC measurements, and compares the measurement to a programmed threshold.</p>
+<p>The board therefore operates similarly to a weight-detection switch and only sends its status to the main controller using S1 and S0.</p>
+<h3 id="2-preset-weight-processing-was-removed">2. Preset Weight Processing Was Removed</h3>
+<p>The software proposal planned to use four preset fill amounts represented by the four possible two-bit states: 00, 01, 10, and 11.</p>
+<p>In the final demonstration, the Liquid Amount Sensing board did not receive or process these preset weight commands. Instead, a single load-detection threshold was used to determine when the load cell detected sufficient weight.</p>
+<p>This reduced the amount of calibration and programming required for final system integration.</p>
+<h3 id="3-the-lcd-display-was-removed">3. The LCD Display Was Removed</h3>
+<p>The original design included an LCD on the main controller to display the selected fill amount and system status.</p>
+<p>Due to the additional programming complexity and limited integration time, the LCD was removed from the final demonstration.</p>
+<p>The team instead focused on completing the essential pump control, flow sensing, liquid amount sensing, and subsystem communication functions.</p>
+<h3 id="4-the-final-system-used-digital-events-instead-of-numerical-measurements">4. The Final System Used Digital Events Instead of Numerical Measurements</h3>
+<p>The original design depended more heavily on selected fill amounts and calibrated weight measurements.</p>
+<p>For the final demonstration, the system was simplified so that the sensor boards communicated discrete states instead of numerical measurements. The Liquid Amount Sensing board reported whether its load threshold had been crossed, while the Flow Sensing board reported the state of liquid flow.</p>
+<p>This simplified communication between the subsystem boards and reduced the amount of data that the main controller needed to process.</p>
+<h3 id="5-final-decision-making-was-moved-to-the-main-controller">5. Final Decision Making Was Moved to the Main Controller</h3>
+<p>The final system was designed so that the subsystem boards sent their status information to Nikita's main controller, which handled the overall system logic and made the final control decisions.</p>
+<p>Instead of requiring each subsystem to determine the complete system response, the Flow Sensing and Liquid Amount Sensing boards provided their detected states to the main controller. The main controller then used those signals to determine what the Fill-A-Bot should do next, including controlling the Pump Control subsystem.</p>
+<p>This centralized the final decision making on the main controller and simplified the responsibilities of the individual subsystem boards during final integration.</p>
 <h2 id="references">References</h2>
 <ol>
 <li>
