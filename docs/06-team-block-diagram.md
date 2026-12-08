@@ -72,10 +72,47 @@ All boards use 5V logic. Every input gets a 100k pull-down and every output star
 
 ## Things We Changed
 
-1. For demonstration purposes of this system, we decided against having the preset weights programmed in on the weight sensing board. This caused the weight sensing board to become a transmit only board. 
+The following are the five biggest software design changes made between the software proposal and the final Fill-A-Bot demonstration.
 
-1. Originally the main board was going to include an LCD display, but due to the complexity and timeframe, it was promptly scrapped from the design. 
+### 1. Liquid Amount Sensing Became a Transmit-Only Subsystem
 
+The original design required the Liquid Amount Sensing board to receive a selected weight target from the main controller and determine when that target was reached.
+
+Due to time constraints and the additional calibration required for accurate weight measurements, the final Liquid Amount Sensing firmware was simplified. The board records an initial ADC value as a zero reference, averages 16 ADC measurements, and compares the measurement to a programmed threshold.
+
+The board therefore operates similarly to a weight-detection switch and only sends its status to the main controller using S1 and S0.
+
+### 2. Preset Weight Processing Was Removed
+
+The software proposal planned to use four preset fill amounts represented by the four possible two-bit states: 00, 01, 10, and 11.
+
+In the final demonstration, the Liquid Amount Sensing board did not receive or process these preset weight commands. Instead, a single load-detection threshold was used to determine when the load cell detected sufficient weight.
+
+This reduced the amount of calibration and programming required for final system integration.
+
+### 3. The LCD Display Was Removed
+
+The original design included an LCD on the main controller to display the selected fill amount and system status.
+
+Due to the additional programming complexity and limited integration time, the LCD was removed from the final demonstration.
+
+The team instead focused on completing the essential pump control, flow sensing, liquid amount sensing, and subsystem communication functions.
+
+### 4. The Final System Used Digital Events Instead of Numerical Measurements
+
+The original design depended more heavily on selected fill amounts and calibrated weight measurements.
+
+For the final demonstration, the system was simplified so that the sensor boards communicated discrete states instead of numerical measurements. The Liquid Amount Sensing board reported whether its load threshold had been crossed, while the Flow Sensing board reported the state of liquid flow.
+
+This simplified communication between the subsystem boards and reduced the amount of data that the main controller needed to process.
+
+### 5. Final Decision Making Was Moved to the Main Controller
+
+The final system was designed so that the subsystem boards sent their status information to Nikita's main controller, which handled the overall system logic and made the final control decisions.
+
+Instead of requiring each subsystem to determine the complete system response, the Flow Sensing and Liquid Amount Sensing boards provided their detected states to the main controller. The main controller then used those signals to determine what the Fill-A-Bot should do next, including controlling the Pump Control subsystem.
+
+This centralized the final decision making on the main controller and simplified the responsibilities of the individual subsystem boards during final integration.
 
 ## References
 
