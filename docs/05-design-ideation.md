@@ -195,6 +195,9 @@ A shallow circular recess in the platform helps keep the container centered duri
 <img width="960" height="540" alt="Nikita_Design_Annotated" src="https://github.com/user-attachments/assets/79808ea7-dd3c-4eff-acb2-a733eca8773b" />
 
 
+## Chosen Design
+
+After much considering each design extensively, we decided to go with Nikita's design. Nikita's design mimics most current cofee makers, and would make it an easier sell to consumers who want a sleek device. The design also includes an adjustable tray that can accomodate multiple sizes of containers. 
 
 ## Design Process Documentation 
 
