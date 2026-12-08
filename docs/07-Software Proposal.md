@@ -26,17 +26,11 @@ The reason we went with this proposed system flow is because we were no longer u
 
 ## Results
 
-Yet to be determined!
+The software was simplified to where the weight sensing board would simply send a signal when pressure was put on the load cell. This was due to the fact that the time frame was not enough to properly tune and program the circuit to accurately get weight values. However, all other aspects of the design remained unchanged. The use of the logic states for communications proved effective and robust. Once the system was working properly it was cycled multiple times and no issues were seen. 
 
 ## Conclusions and Future Work
 
-Yet to be determined!
+We would like to re-implement the preset fill functionality of the system, this would be relatively easy since all that would need to be done is implement a tare function for the scale and program what raw values correspond to specific container weights.
 
-## External Links
-
-Yet to be determined!
-
-
-## References
 
 
